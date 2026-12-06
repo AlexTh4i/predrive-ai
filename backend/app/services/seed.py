@@ -36,11 +36,11 @@ VEHICLES_SEED = [
 ]
 
 DRIVERS_SEED = [
-    ("drv-1", "driver1", "Nguyễn Văn An", "0901234501", "veh-1"),
-    ("drv-2", "driver2", "Trần Minh Bình", "0901234502", "veh-2"),
-    ("drv-3", "driver3", "Lê Hoàng Cường", "0901234503", "veh-3"),
-    ("drv-4", "driver4", "Phạm Quốc Dũng", "0901234504", "veh-4"),
-    ("drv-5", "driver5", "Võ Thanh Hải", "0901234505", "veh-5"),
+    ("drv-1", "taixe001", "Nguyễn Văn An", "0901234501", "veh-1"),
+    ("drv-2", "taixe002", "Trần Minh Bình", "0901234502", "veh-2"),
+    ("drv-3", "taixe003", "Lê Hoàng Cường", "0901234503", "veh-3"),
+    ("drv-4", "taixe004", "Phạm Quốc Dũng", "0901234504", "veh-4"),
+    ("drv-5", "taixe005", "Võ Thanh Hải", "0901234505", "veh-5"),
 ]
 
 
@@ -103,9 +103,9 @@ def seed_database(db: Session, ref_now_utc: datetime | None = None) -> dict[str,
     db.flush()
 
     # Pre-compute password hashes once for fast seeding
-    mgr_hash = hash_password("manager123")
-    disp_hash = hash_password("dispatcher123")
-    drv_hash = hash_password("driver123")
+    mgr_hash = hash_password("quanly123")
+    disp_hash = hash_password("trucban123")
+    drv_hash = hash_password("taixe123")
 
     # 4. Manager & Dispatcher
     mgr_id = det_uuid("user-manager")
@@ -114,7 +114,7 @@ def seed_database(db: Session, ref_now_utc: datetime | None = None) -> dict[str,
             User(
                 id=mgr_id,
                 organization_id=ORG_ID,
-                username="manager",
+                username="quanly",
                 password_hash=mgr_hash,
                 role="manager",
                 full_name="Nguyễn Quốc Quản Lý",
@@ -130,7 +130,7 @@ def seed_database(db: Session, ref_now_utc: datetime | None = None) -> dict[str,
             User(
                 id=disp_id,
                 organization_id=ORG_ID,
-                username="dispatcher",
+                username="trucban",
                 password_hash=disp_hash,
                 role="dispatcher",
                 full_name="Trần Thị Trực Ban",
@@ -173,7 +173,7 @@ def seed_database(db: Session, ref_now_utc: datetime | None = None) -> dict[str,
                     organization_id=ORG_ID,
                     vehicle_id=v_id,
                     driver_id=d_id,
-                    code=f"PAIR0{idx}",
+                    code=f"GHEPXE0{idx}",
                     expires_at=now_utc + timedelta(days=30),
                     consented_at=now_utc - timedelta(days=35),
                     status="PAIRED",

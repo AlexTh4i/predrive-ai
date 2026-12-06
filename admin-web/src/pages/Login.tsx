@@ -77,7 +77,7 @@ export function Login() {
             </div>
           </div> : (
             <p className="login-hint muted">
-              Tài khoản seed máy chủ M3: <code>manager</code> / <code>manager123</code> · <code>dispatcher</code> / <code>dispatcher123</code>
+              Tài khoản mẫu: <code>quanly</code> / <code>quanly123</code> · <code>trucban</code> / <code>trucban123</code>
             </p>
           )}
         </div>

@@ -666,7 +666,7 @@ def create_driver_account(
 ) -> DriverSchema:
     org_id = current_user.organization_id
     username = (payload.username or payload.phone).strip()
-    raw_password = payload.password or "driver123"
+    raw_password = payload.password or "taixe123"
 
     existing_user = db.scalar(select(User).where(User.username == username))
     if existing_user is not None:

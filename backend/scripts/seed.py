@@ -3,9 +3,9 @@
 
 Creates:
 - 1 organization ("Nhà xe Phương Trang - Chi nhánh Miền Nam")
-- 1 manager (username: manager / password: manager123)
-- 1 dispatcher (username: dispatcher / password: dispatcher123)
-- 5 Vietnamese drivers (driver1..driver5 / password: driver123)
+- 1 manager (username: quanly / password: quanly123)
+- 1 dispatcher (username: trucban / password: trucban123)
+- 5 Vietnamese drivers (taixe001..taixe005 / password: taixe123)
 - 5 vehicles
 - ~30 days of historical sessions & events with alerts concentrated around 02:00-04:00 AM VN time.
 """
@@ -31,9 +31,10 @@ def main() -> None:
     for k, v in summary.items():
         print(f"  {k}: {v}")
     print("\nTài khoản mẫu:")
-    print("  - Quản lý (manager):     manager / manager123")
-    print("  - Người trực (dispatch): dispatcher / dispatcher123")
-    print("  - Tài xế 1..5 (driver):  driver1..driver5 / driver123")
+    print("  - Quản lý (manager):     quanly / quanly123")
+    print("  - Người trực (dispatch): trucban / trucban123")
+    print("  - Tài xế 1..5 (driver):  taixe001..taixe005 / taixe123")
+    print("  - Mã ghép xe mẫu:        GHEPXE01..GHEPXE05")
 
 
 if __name__ == "__main__":

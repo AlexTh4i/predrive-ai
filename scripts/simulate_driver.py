@@ -27,8 +27,8 @@ def iso_utc(dt: datetime) -> str:
 
 def run_simulation(
     client: httpx.Client,
-    username: str = "driver1",
-    password: str = "driver123",
+    username: str = "taixe001",
+    password: str = "taixe123",
     step_delay: float = 0.3,
     keep_open: bool = False,
 ) -> dict[str, Any]:
@@ -242,7 +242,7 @@ def run_simulation(
     print("\n=== [7/7] Kiểm tra dữ liệu qua tài khoản Người trực (dispatcher) ===")
     disp_login = client.post(
         "/api/v1/auth/login",
-        json={"username": "dispatcher", "password": "dispatcher123"},
+        json={"username": "trucban", "password": "trucban123"},
     )
     disp_login.raise_for_status()
     disp_hdr = {"Authorization": f"Bearer {disp_login.json()['accessToken']}"}
@@ -269,8 +269,8 @@ def main() -> None:
         default="http://127.0.0.1:8000",
         help="Địa chỉ máy chủ Backend (mặc định: http://127.0.0.1:8000)",
     )
-    parser.add_argument("--username", default="driver1", help="Tài khoản tài xế")
-    parser.add_argument("--password", default="driver123", help="Mật khẩu tài xế")
+    parser.add_argument("--username", default="taixe001", help="Tài khoản tài xế")
+    parser.add_argument("--password", default="taixe123", help="Mật khẩu tài xế")
     parser.add_argument(
         "--delay",
         type=float,

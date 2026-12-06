@@ -110,7 +110,7 @@ def upsert_session_event(
             raise AppError(
                 status.HTTP_409_CONFLICT,
                 "EVENT_CONFLICT",
-                "eventId already belongs to a different session",
+                "Mã sự kiện đã thuộc về một phiên lái khác",
             )
         ev, incoming_delayed = _merge_existing_event(existing, session_obj, payload, now)
     else:
@@ -145,7 +145,7 @@ def upsert_session_event(
                 raise AppError(
                     status.HTTP_409_CONFLICT,
                     "EVENT_CONFLICT",
-                    "Concurrent event conflict",
+                    "Xung đột ghi nhận sự kiện đồng thời",
                 )
             ev, incoming_delayed = _merge_existing_event(existing, session_obj, payload, now)
 

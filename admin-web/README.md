@@ -40,8 +40,8 @@ Tài khoản seed thật trên backend M3 (`backend/app/services/seed.py`):
 
 | Tên đăng nhập | Mật khẩu | Quyền |
 | --- | --- | --- |
-| `manager` | `manager123` | Xem, ghi nhận liên hệ, tạo tài xế/mã ghép xe, sửa cài đặt |
-| `dispatcher` | `dispatcher123` | Xem và ghi nhận liên hệ (không sửa cài đặt) |
+| `quanly` | `quanly123` | Xem, ghi nhận liên hệ, tạo tài xế/mã ghép xe, sửa cài đặt |
+| `trucban` | `trucban123` | Xem và ghi nhận liên hệ (không sửa cài đặt) |
 
 Web gửi JWT qua header Bearer cho REST và SSE, kiểm tra phiên qua `GET /auth/me` khi tải lại và yêu cầu đăng nhập lại nếu gặp 401. Hai chế độ dùng cùng interface trong `src/api/contract.ts`. Xem [ghi chú tích hợp](docs/api-integration-notes.md) và [nghiên cứu Web Admin](../docs/research-web.md).
 

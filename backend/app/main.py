@@ -142,7 +142,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="PREDRIVE AI Gateway & Fleet Backend (M3)",
+    title="PREDRIVE AI — Máy chủ Điều hành Đội xe (M3)",
     version="0.3.0",
     lifespan=lifespan,
 )

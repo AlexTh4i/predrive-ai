@@ -56,11 +56,11 @@ def decode_access_token(token: str) -> dict:
         return jwt.decode(token, cfg.jwt_secret, algorithms=[cfg.jwt_algorithm])
     except jwt.ExpiredSignatureError as exc:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "TOKEN_EXPIRED", "Access token has expired"
+            status.HTTP_401_UNAUTHORIZED, "TOKEN_EXPIRED", "Phiên đăng nhập đã hết hạn"
         ) from exc
     except jwt.InvalidTokenError as exc:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Invalid access token"
+            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Mã xác thực không hợp lệ"
         ) from exc
 
 
@@ -72,18 +72,18 @@ def get_current_user(
         raise AppError(
             status.HTTP_401_UNAUTHORIZED,
             "UNAUTHORIZED",
-            "Missing Authorization Bearer token",
+            "Thiếu mã xác thực đăng nhập (Bearer token)",
         )
     payload = decode_access_token(credentials.credentials)
     user_id = payload.get("sub")
     if not user_id:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Malformed token payload"
+            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Nội dung mã xác thực không hợp lệ"
         )
     user = db.get(User, user_id)
     if user is None:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "UNAUTHORIZED", "User no longer exists"
+            status.HTTP_401_UNAUTHORIZED, "UNAUTHORIZED", "Tài khoản không còn tồn tại"
         )
     return user
 
@@ -98,18 +98,18 @@ def get_current_user_sse(
         raise AppError(
             status.HTTP_401_UNAUTHORIZED,
             "UNAUTHORIZED",
-            "Missing Authorization Bearer token",
+            "Thiếu mã xác thực đăng nhập (Bearer token)",
         )
     payload = decode_access_token(raw_token)
     user_id = payload.get("sub")
     if not user_id:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Malformed token payload"
+            status.HTTP_401_UNAUTHORIZED, "INVALID_TOKEN", "Nội dung mã xác thực không hợp lệ"
         )
     user = db.get(User, user_id)
     if user is None:
         raise AppError(
-            status.HTTP_401_UNAUTHORIZED, "UNAUTHORIZED", "User no longer exists"
+            status.HTTP_401_UNAUTHORIZED, "UNAUTHORIZED", "Tài khoản không còn tồn tại"
         )
     return user
 
@@ -120,7 +120,7 @@ def require_roles(*allowed_roles: str) -> Callable[[User], User]:
             raise AppError(
                 status.HTTP_403_FORBIDDEN,
                 "FORBIDDEN",
-                f"Role '{current_user.role}' is not permitted for this action",
+                f"Vai trò '{current_user.role}' không có quyền thực hiện thao tác này",
             )
         return current_user
 

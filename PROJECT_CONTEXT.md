@@ -263,9 +263,9 @@ flowchart TD
 ### 6.2. Tài khoản mẫu Seed DB (`backend/app/services/seed.py`)
 | Vai trò | Tên đăng nhập | Mật khẩu | Ghi chú |
 |---|---|---|---|
-| **Quản lý (`manager`)** | `manager` | `manager123` | Toàn quyền Web Admin (gồm Cài đặt, Thêm tài xế, Tạo mã ghép xe) |
-| **Người trực (`dispatcher`)** | `dispatcher` | `dispatcher123` | Giám sát trực tiếp, Gọi/Zalo, Xác nhận liên hệ (`ack`) |
-| **Tài xế (`driver`)** | `driver1` .. `driver5` | `driver123` | Dùng trên App Tài xế; mã ghép xe mẫu `PAIR01` .. `PAIR05` |
+| **Quản lý (`manager`)** | `quanly` | `quanly123` | Toàn quyền Web Admin (gồm Cài đặt, Thêm tài xế, Tạo mã ghép xe) |
+| **Người trực (`dispatcher`)** | `trucban` | `trucban123` | Giám sát trực tiếp, Gọi/Zalo, Xác nhận liên hệ (`ack`) |
+| **Tài xế (`driver`)** | `taixe001` .. `taixe005` | `taixe123` | Dùng trên App Tài xế; mã ghép xe mẫu `GHEPXE01` .. `GHEPXE05` |
 
 ### 6.3. Chạy Bộ Kiểm thử Tự động (Automated Tests)
 - **Backend & AI (`pytest`):**

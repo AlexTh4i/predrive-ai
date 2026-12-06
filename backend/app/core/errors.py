@@ -43,7 +43,7 @@ def register_error_handlers(app: FastAPI) -> None:
     ) -> JSONResponse:
         first_err = exc.errors()[0] if exc.errors() else {}
         loc = ".".join(str(x) for x in first_err.get("loc", []))
-        msg = first_err.get("msg", "Invalid request payload")
+        msg = first_err.get("msg", "Dữ liệu gửi lên không hợp lệ")
         detail = f"{loc}: {msg}" if loc else msg
         return JSONResponse(
             status_code=422,

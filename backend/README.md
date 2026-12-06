@@ -64,13 +64,13 @@ cd ..
 ### 2.3. Tài khoản mặc định sau khi Seed
 | Vai trò (`role`) | `username` | `password` | Họ tên | Ghi chú |
 |---|---|---|---|---|
-| **Quản lý (`manager`)** | `manager` | `manager123` | Nguyễn Quốc Quản Lý | Toàn quyền xem + sửa `Settings`, tạo tài xế & mã ghép xe |
-| **Người trực (`dispatcher`)** | `dispatcher` | `dispatcher123` | Trần Thị Trực Ban | Xem `/live`, `/events`, `/stats`, ghi nhận `ack` ("Đã liên hệ") |
-| **Tài xế 1 (`driver`)** | `driver1` | `driver123` | Nguyễn Văn An | Xe `51B-123.45 - Giường nằm 40 chỗ` |
-| **Tài xế 2 (`driver`)** | `driver2` | `driver123` | Trần Minh Bình | Xe `51B-234.56 - Limousine 34 phòng` |
-| **Tài xế 3 (`driver`)** | `driver3` | `driver123` | Lê Hoàng Cường | Xe `51B-345.67 - Giường nằm 40 chỗ` |
-| **Tài xế 4 (`driver`)** | `driver4` | `driver123` | Phạm Quốc Dũng | Xe `51C-456.78 - Xe tải đường dài 15T` |
-| **Tài xế 5 (`driver`)** | `driver5` | `driver123` | Võ Thanh Hải | Xe `51C-567.89 - Đầu kéo Container` |
+| **Quản lý (`manager`)** | `quanly` | `quanly123` | Nguyễn Quốc Quản Lý | Toàn quyền xem + sửa `Settings`, tạo tài xế & mã ghép xe |
+| **Người trực (`dispatcher`)** | `trucban` | `trucban123` | Trần Thị Trực Ban | Xem `/live`, `/events`, `/stats`, ghi nhận `ack` ("Đã liên hệ") |
+| **Tài xế 1 (`driver`)** | `taixe001` | `taixe123` | Nguyễn Văn An | Xe `51B-123.45 - Giường nằm 40 chỗ` (mã `GHEPXE01`) |
+| **Tài xế 2 (`driver`)** | `taixe002` | `taixe123` | Trần Minh Bình | Xe `51B-234.56 - Limousine 34 phòng` (mã `GHEPXE02`) |
+| **Tài xế 3 (`driver`)** | `taixe003` | `taixe123` | Lê Hoàng Cường | Xe `51B-345.67 - Giường nằm 40 chỗ` (mã `GHEPXE03`) |
+| **Tài xế 4 (`driver`)** | `taixe004` | `taixe123` | Phạm Quốc Dũng | Xe `51C-456.78 - Xe tải đường dài 15T` (mã `GHEPXE04`) |
+| **Tài xế 5 (`driver`)** | `taixe005` | `taixe123` | Võ Thanh Hải | Xe `51C-567.89 - Đầu kéo Container` (mã `GHEPXE05`) |
 
 ### 2.4. Khởi chạy Server FastAPI
 ```powershell
@@ -87,7 +87,7 @@ $env:PYTHONPATH = "$PWD;$PWD\backend"
 ### Bước 1: Mở cửa sổ Terminal theo dõi luồng SSE (`/api/v1/live/stream`)
 Trong PowerShell:
 ```powershell
-$res = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/v1/auth/login" -Method Post -ContentType "application/json" -Body '{"username":"dispatcher","password":"dispatcher123"}'
+$res = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/v1/auth/login" -Method Post -ContentType "application/json" -Body '{"username":"trucban","password":"trucban123"}'
 $token = $res.accessToken
 curl.exe -N -H "Authorization: Bearer $token" "http://127.0.0.1:8000/api/v1/live/stream"
 ```

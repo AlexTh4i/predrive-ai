@@ -70,7 +70,7 @@ export function Drivers() {
         vehicleName: vehicleName.trim() || undefined,
       });
       const loginName = username.trim() || phone.trim();
-      const loginPass = password || 'driver123';
+      const loginPass = password || 'taixe123';
       setCreatedInfo(`Đã tạo tài xế ${created.fullName} · Tài khoản: ${loginName} / ${loginPass}`);
       setFullName('');
       setPhone('');
@@ -157,10 +157,10 @@ export function Drivers() {
                 <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Ví dụ: 0901234599" required disabled={creatingDriver} />
               </label>
               <label>Tên đăng nhập <span className="muted">(mặc định SĐT)</span>
-                <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Ví dụ: driver6" autoCapitalize="none" spellCheck={false} disabled={creatingDriver} />
+                <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Ví dụ: taixe006" autoCapitalize="none" spellCheck={false} disabled={creatingDriver} />
               </label>
-              <label>Mật khẩu <span className="muted">(mặc định driver123)</span>
-                <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="driver123" disabled={creatingDriver} />
+              <label>Mật khẩu <span className="muted">(mặc định taixe123)</span>
+                <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="taixe123" disabled={creatingDriver} />
               </label>
               <label className="driver-admin-wide">Biển số / Tên xe <span className="muted">(tùy chọn)</span>
                 <input value={vehicleName} onChange={(e) => setVehicleName(e.target.value)} placeholder="Ví dụ: 51B-678.90 - Giường nằm 40 chỗ" disabled={creatingDriver} />

@@ -47,7 +47,7 @@ def test_step1_seed_idempotency_and_2am_4am_peak(m3_client: TestClient):
         assert second_run["sessions_created"] == 0
         assert second_run["events_created"] == 0
 
-    mgr_hdr = auth_headers(m3_client, "manager", "manager123")
+    mgr_hdr = auth_headers(m3_client, "quanly", "quanly123")
 
     drivers = m3_client.get("/api/v1/drivers", headers=mgr_hdr).json()
     assert len(drivers) == 5
@@ -65,16 +65,16 @@ def test_step1_seed_idempotency_and_2am_4am_peak(m3_client: TestClient):
 def test_step2_auth_rbac_and_org_isolation(m3_client: TestClient):
     # 1. Invalid login returns standard error structure
     bad_login = m3_client.post(
-        "/api/v1/auth/login", json={"username": "manager", "password": "wrong"}
+        "/api/v1/auth/login", json={"username": "quanly", "password": "wrong"}
     )
     assert bad_login.status_code == 401
     assert "error" in bad_login.json()
     assert bad_login.json()["error"]["code"] == "INVALID_CREDENTIALS"
 
-    mgr_hdr = auth_headers(m3_client, "manager", "manager123")
-    disp_hdr = auth_headers(m3_client, "dispatcher", "dispatcher123")
-    drv1_hdr = auth_headers(m3_client, "driver1", "driver123")
-    drv2_hdr = auth_headers(m3_client, "driver2", "driver123")
+    mgr_hdr = auth_headers(m3_client, "quanly", "quanly123")
+    disp_hdr = auth_headers(m3_client, "trucban", "trucban123")
+    drv1_hdr = auth_headers(m3_client, "taixe001", "taixe123")
+    drv2_hdr = auth_headers(m3_client, "taixe002", "taixe123")
 
     drv1_me = m3_client.get("/api/v1/auth/me", headers=drv1_hdr).json()
     drv2_me = m3_client.get("/api/v1/auth/me", headers=drv2_hdr).json()
@@ -212,8 +212,8 @@ def test_step2_auth_rbac_and_org_isolation(m3_client: TestClient):
 
 
 def test_step3_idempotency_out_of_order_events_and_delayed(m3_client: TestClient):
-    drv_hdr = auth_headers(m3_client, "driver1", "driver123")
-    disp_hdr = auth_headers(m3_client, "dispatcher", "dispatcher123")
+    drv_hdr = auth_headers(m3_client, "taixe001", "taixe123")
+    disp_hdr = auth_headers(m3_client, "trucban", "trucban123")
     me = m3_client.get("/api/v1/auth/me", headers=drv_hdr).json()
     org_id = me["organizationId"]
 
@@ -347,8 +347,8 @@ def test_step3_idempotency_out_of_order_events_and_delayed(m3_client: TestClient
 
 
 def test_step4_and_step5_web_endpoints_div_by_zero_and_sse(m3_client: TestClient):
-    mgr_hdr = auth_headers(m3_client, "manager", "manager123")
-    disp_hdr = auth_headers(m3_client, "dispatcher", "dispatcher123")
+    mgr_hdr = auth_headers(m3_client, "quanly", "quanly123")
+    disp_hdr = auth_headers(m3_client, "trucban", "trucban123")
 
     # 1. Create a brand new driver with 0 driving hours to verify division-by-zero handling
     new_drv_res = m3_client.post(
@@ -424,8 +424,8 @@ def test_step4_and_step5_web_endpoints_div_by_zero_and_sse(m3_client: TestClient
 
 
 def test_step6_heartbeat_watchdog_disconnect_and_auto_recovery(m3_client: TestClient):
-    drv_hdr = auth_headers(m3_client, "driver3", "driver123")
-    disp_hdr = auth_headers(m3_client, "dispatcher", "dispatcher123")
+    drv_hdr = auth_headers(m3_client, "taixe003", "taixe123")
+    disp_hdr = auth_headers(m3_client, "trucban", "trucban123")
     me = m3_client.get("/api/v1/auth/me", headers=drv_hdr).json()
 
     now = datetime.now(timezone.utc)
@@ -508,7 +508,7 @@ def test_step6_heartbeat_watchdog_disconnect_and_auto_recovery(m3_client: TestCl
 def test_step7_simulate_driver_and_openapi_contract(m3_client: TestClient):
     from scripts.simulate_driver import run_simulation
 
-    sim_out = run_simulation(m3_client, username="driver2", password="driver123", step_delay=0.0)
+    sim_out = run_simulation(m3_client, username="taixe002", password="taixe123", step_delay=0.0)
     assert sim_out["endedSession"] is not None
     assert sim_out["endedSession"]["totalDrivingSec"] == 1800
     assert sim_out["liveCount"] == 5
